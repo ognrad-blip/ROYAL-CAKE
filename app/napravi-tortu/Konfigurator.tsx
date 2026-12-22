@@ -1,23 +1,31 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useRef, useState } from "react";
+import dynamic from "next/dynamic";
+import { useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { VrstaFilter, filtriraj } from "@/components/UkusiTorti";
 import cfg from "@/config/torte.json";
 import ponuda from "@/content/ponuda.json";
 import galerija from "@/content/galerija.json";
 import { din } from "@/lib/format";
+import { OBLICI, tortaIzIzbora, uKod } from "@/lib/torta3d/model";
+import { opisMera } from "@/lib/torta3d/opis";
+
+const Torta3D = dynamic(() => import("@/components/torta3d/Torta3D"), { ssr: false });
+const ADRESA = "https://royal-cake-three.vercel.app";
 
 type Izbor = {
   prilika?: string;
   osobe: number;
   spratovi?: string;
+  oblik?: string;
   ukusi: (string | undefined)[];
   stil?: string;
   boje: string[];
   detalji: string[];
   natpis: string;
+  topper: string;
   inspiracija?: string;
   inspiracijaUrl?: string;
   inspiracijaStatus?: "salje" | "ok" | "greska";
@@ -55,6 +63,7 @@ export function Konfigurator() {
     boje: [],
     detalji: [],
     natpis: "",
+    topper: "",
     izmene: "",
     datum: "",
     ime: "",
@@ -108,6 +117,19 @@ export function Konfigurator() {
     .map((_, i) => ukusSprata(i)?.naziv)
     .map((n, i) => (brojSpratova > 1 ? `${NAZIV_SPRATA[brojSpratova === 2 && i === 1 ? 2 : i]}: ${n ?? "-"}` : n ?? "-"))
     .join(", ");
+  const torta = tortaIzIzbora({
+    prilika: z.prilika,
+    kg,
+    udeli,
+    ukusi: z.ukusi,
+    oblik: z.oblik,
+    stil: z.stil,
+    boje: z.boje,
+    detalji: z.detalji,
+    natpis: z.natpis,
+    topper: z.topper,
+  });
+  const link3d = `${ADRESA}/alat?${uKod(torta)}`;
   const prilika = cfg.prilike.find((p) => p.id === z.prilika);
   const vencanje = z.prilika === "vencanje";
   const minDana = vencanje ? cfg.rokovi.vencanjeDana.vrednost : cfg.rokovi.standardDana.vrednost;
@@ -126,7 +148,7 @@ export function Konfigurator() {
     z.ime.trim().length > 1 && z.telefon.trim().length > 5,
   ][korak];
 
-  const poruka = useMemo(() => {
+  const poruka = (() => {
     const stil = galerija.slike.find((s) => s.src.includes(z.stil ?? "---"));
     const det = cfg.detalji.filter((d) => z.detalji.includes(d.id)).map((d) => d.naziv);
     return [
@@ -134,6 +156,7 @@ export function Konfigurator() {
       `Prilika: ${prilika?.naziv ?? "-"}`,
       `Broj osoba: ${z.osobe} (oko ${kg} kg)`,
       `Spratovi: ${cfg.spratovi.find((s) => s.id === z.spratovi)?.naziv ?? "-"}`,
+      `Oblik: ${OBLICI.find((o) => o.id === torta.oblik)?.naziv}`,
       `Ukus: ${opisUkusa}`,
       `Stil: ${stil ? stil.naslov : z.inspiracija ? "po slici za inspiraciju" : "po dogovoru"}`,
       z.inspiracija ? `Inspiracija: ${z.nacin === "ista" ? "napraviti istu tortu" : "varijacija na temu"}` : "",
@@ -144,16 +167,18 @@ export function Konfigurator() {
       `Boje: ${z.boje.join(", ") || "-"}`,
       `Detalji: ${det.join(", ") || "-"}`,
       z.natpis ? `Natpis: "${z.natpis}"` : "",
+      z.detalji.includes("topper") && z.topper.trim() ? `Toper: "${z.topper.trim()}"` : "",
       `Datum: ${z.datum}`,
       `Preuzimanje: ${cfg.preuzimanje.find((p) => p.id === z.preuzimanje)?.naziv.replace(/\s*\[.*\]/, "") ?? "-"}`,
       `Okvirna cena: ${cena ? din(cena) : "-"} (bez ukrasa)`,
       `Ime: ${z.ime}`,
       `Telefon: ${z.telefon}`,
       z.napomena ? `Napomena: ${z.napomena}` : "",
+      `3D prikaz torte: ${link3d}`,
     ]
       .filter(Boolean)
       .join("\n");
-  }, [z, kg, cena, prilika, opisUkusa]);
+  })();
 
   if (poslato) {
     return (
@@ -181,9 +206,9 @@ export function Konfigurator() {
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 pb-40 pt-8 md:pt-12">
+    <div className="mx-auto max-w-2xl px-4 pb-40 pt-8 md:pt-12 lg:grid lg:max-w-6xl lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-10">
       {/* Progress */}
-      <div className="mb-6">
+      <div className="mb-6 lg:col-start-2">
         <div className="flex justify-between text-[11px] uppercase tracking-wider text-cocoa-soft">
           <span>Korak {korak + 1} od {KORACI.length}</span>
           <span className="text-gold-light">{KORACI[korak]}</span>
@@ -193,6 +218,19 @@ export function Konfigurator() {
         </div>
       </div>
 
+      {/* 3D prikaz torte koji prati izbor */}
+      <div className={`z-20 mb-7 lg:sticky lg:top-24 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start ${korak > 0 && korak < 5 ? "sticky top-[101px] md:top-[76px]" : "relative"}`}>
+        <Torta3D
+          torta={torta}
+          opis={<>{opisMera(torta)}<span className="hidden sm:inline"> · oko {kg.toLocaleString("sr-RS")} kg</span></>}
+          className="h-[34svh] min-h-56 shadow-xl shadow-night lg:h-[min(68svh,640px)]"
+        />
+        <p className="mt-2 hidden text-center text-xs text-cocoa-soft lg:block">
+          Okrenite tortu mišem. Prikaz je ilustracija, svaku tortu Dušanka radi ručno.
+        </p>
+      </div>
+
+      <div className="lg:col-start-2">
       {korak === 0 && (
         <Step naslov="Za koju priliku?">
           <div className="grid grid-cols-2 gap-3">
@@ -234,6 +272,12 @@ export function Konfigurator() {
                 <span className="font-serif text-3xl">{s.id}</span>
                 <span className="block text-xs">{s.naziv}</span>
               </Choice>
+            ))}
+          </div>
+          <p className="mb-2 mt-6 text-sm font-medium">Oblik</p>
+          <div className="flex flex-wrap gap-2">
+            {OBLICI.map((o) => (
+              <Pill key={o.id} active={torta.oblik === o.id} onClick={() => set({ oblik: o.id })}>{o.naziv}</Pill>
             ))}
           </div>
         </Step>
@@ -363,7 +407,8 @@ export function Konfigurator() {
 
       {korak === 4 && (
         <Step naslov="Boje i detalji">
-          <p className="mb-2 text-sm font-medium">Boje</p>
+          <p className="text-sm font-medium">Boje</p>
+          <p className="mb-2 text-xs text-cocoa-soft">Prva je boja torte, druga boja ukrasa.</p>
           <div className="flex flex-wrap gap-2">
             {cfg.boje.map((b) => (
               <Pill key={b} active={z.boje.includes(b)} onClick={() => set({ boje: toggle(z.boje, b) })}>{b}</Pill>
@@ -378,8 +423,18 @@ export function Konfigurator() {
           {z.detalji.includes("natpis") && (
             <input
               placeholder="Tekst natpisa, npr. Srećan 18. rođendan, Ana"
+              maxLength={80}
               value={z.natpis}
               onChange={(e) => set({ natpis: e.target.value })}
+              className="mt-4 w-full rounded-xl border border-line bg-ivory px-4 py-3"
+            />
+          )}
+          {z.detalji.includes("topper") && (
+            <input
+              placeholder="Tekst na toperu, npr. 18 ili Ana i Marko"
+              maxLength={40}
+              value={z.topper}
+              onChange={(e) => set({ topper: e.target.value })}
               className="mt-4 w-full rounded-xl border border-line bg-ivory px-4 py-3"
             />
           )}
@@ -419,7 +474,7 @@ export function Konfigurator() {
           </div>
           <div className="mt-6 rounded-2xl border border-line bg-ivory p-5">
             <p className="mb-2 font-serif text-2xl">Pregled upita</p>
-            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-cocoa-soft">{poruka}</pre>
+            <pre className="whitespace-pre-wrap [overflow-wrap:anywhere] font-sans text-sm leading-relaxed text-cocoa-soft">{poruka}</pre>
           </div>
           <p className="mt-3 text-xs text-cocoa-soft">
             Vaše podatke koristimo samo da bismo vam odgovorili na upit. [POPUNITI: link ka politici privatnosti]
@@ -443,6 +498,8 @@ export function Konfigurator() {
           </div>
         </Step>
       )}
+
+      </div>
 
       {/* Sticky footer: price + nav */}
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold-light/15 bg-cocoa/90 backdrop-blur">
