@@ -75,3 +75,11 @@ body {
 .glow::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse at 20% 30%, rgba(217,191,140,0.14), transparent 60%); }
 .glow-r::before { background: radial-gradient(ellipse at 80% 40%, rgba(217,191,140,0.12), transparent 60%); }
 ::placeholder { color: rgba(250,245,238,0.4); }
+
+/* Radni list iz alata za torte: na papiru samo list, crno na belom */
+@media print {
+  header, footer, .bez-stampe { display: none !important; }
+  html, body { background: #fff !important; color: #000 !important; color-scheme: light; }
+  .glow::before { display: none; }
+}
+@page { size: A4; margin: 12mm; }

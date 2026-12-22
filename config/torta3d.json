@@ -1,0 +1,542 @@
+{
+ "_napomena": "Podešavanja 3D prikaza torte. Mere (gustina, visine) i izgled preseka su PRIMER i treba ih potvrditi sa Dušankom. Boje su hex bez #.",
+ "mere": {
+  "primer": true,
+  "gustinaKgPoLitru": 0.65,
+  "visinaSprataCm": [
+   10,
+   12,
+   13,
+   13,
+   13
+  ],
+  "_opis": "Prečnik se računa iz težine sprata, gustine i visine."
+ },
+ "oblici": [
+  {
+   "id": "okrugla",
+   "naziv": "Okrugla"
+  },
+  {
+   "id": "cetvrtasta",
+   "naziv": "Četvrtasta"
+  },
+  {
+   "id": "srce",
+   "naziv": "Srce"
+  }
+ ],
+ "obrade": [
+  {
+   "id": "glatka",
+   "naziv": "Glatka"
+  },
+  {
+   "id": "rusticna",
+   "naziv": "Rustična"
+  },
+  {
+   "id": "cesljana",
+   "naziv": "Češljana"
+  },
+  {
+   "id": "talasi",
+   "naziv": "Talasi od krema"
+  },
+  {
+   "id": "polugola",
+   "naziv": "Polu-gola"
+  },
+  {
+   "id": "akvarel",
+   "naziv": "Akvarel"
+  }
+ ],
+ "ukrasi": [
+  {
+   "id": "cvece",
+   "naziv": "Cveće"
+  },
+  {
+   "id": "voce",
+   "naziv": "Voće"
+  },
+  {
+   "id": "vocni-vrh",
+   "naziv": "Voće preko cele torte"
+  },
+  {
+   "id": "perle",
+   "naziv": "Zlatni detalji i perle"
+  },
+  {
+   "id": "lopte",
+   "naziv": "Lopte"
+  },
+  {
+   "id": "leptiri",
+   "naziv": "Leptiri"
+  },
+  {
+   "id": "meda",
+   "naziv": "Medvedići"
+  },
+  {
+   "id": "mladenci",
+   "naziv": "Mladenci"
+  },
+  {
+   "id": "slatkisi",
+   "naziv": "Čokoladice i keks"
+  },
+  {
+   "id": "svecice",
+   "naziv": "Svećice"
+  },
+  {
+   "id": "rozete",
+   "naziv": "Rozete od šlaga"
+  },
+  {
+   "id": "slika",
+   "naziv": "Jestiva slika"
+  }
+ ],
+ "boje": {
+  "Bela": "f8f3ea",
+  "Krem": "f1dfbd",
+  "Roze": "f2b8c4",
+  "Lila": "c6aee2",
+  "Plava": "a5c6e8",
+  "Crna i zlatna": "1a1614",
+  "Crvena": "b3141f",
+  "Pastelna duga": "duga",
+  "Čokoladna": "4a2817",
+  "Zelena": "8fb58a"
+ },
+ "bojeUkrasa": {
+  "Crna i zlatna": "cfa04a",
+  "Pastelna duga": "f2b8c4"
+ },
+ "podrazumevano": {
+  "boja": "f6ead6",
+  "boja2": "e9a9b8",
+  "obrada": "glatka",
+  "ukrasi": [
+   "rozete"
+  ]
+ },
+ "tekstTopera": {
+  "rodjendan": "Srećan rođendan",
+  "punoletstvo": "18",
+  "decije": "Srećan rođendan",
+  "vencanje": "Mr & Mrs",
+  "krstenje": "Srećno krštenje",
+  "ostalo": "Srećno"
+ },
+ "stilovi": {
+  "0344": {
+   "boja": "1a1614",
+   "boja2": "cfa04a",
+   "obrada": "rusticna",
+   "ukrasi": [
+    "lopte"
+   ]
+  },
+  "0345": {
+   "boja": "3a2016",
+   "boja2": "cfa04a",
+   "obrada": "glatka",
+   "preliv": "24120b",
+   "ukrasi": [
+    "slatkisi",
+    "perle"
+   ]
+  },
+  "0346": {
+   "boja": "5a331f",
+   "boja2": "cfa04a",
+   "obrada": "glatka",
+   "preliv": "3a1d10",
+   "ukrasi": [
+    "slatkisi",
+    "voce"
+   ]
+  },
+  "0347": {
+   "boja": "f8f3ea",
+   "boja2": "cfa04a",
+   "obrada": "glatka",
+   "ukrasi": [
+    "perle",
+    "svecice"
+   ]
+  },
+  "0349": {
+   "boja": "f8f3ea",
+   "boja2": "ffffff",
+   "obrada": "polugola",
+   "ukrasi": [
+    "voce",
+    "cvece"
+   ]
+  },
+  "0350": {
+   "boja": "fbf5e8",
+   "boja2": "b3141f",
+   "obrada": "talasi",
+   "ukrasi": [
+    "vocni-vrh"
+   ]
+  },
+  "0353": {
+   "boja": "f8f3ea",
+   "boja2": "5d9440",
+   "obrada": "glatka",
+   "ukrasi": [
+    "lopte"
+   ]
+  },
+  "0354": {
+   "boja": "d9c6ee",
+   "boja2": "9a7cd0",
+   "obrada": "glatka",
+   "ukrasi": [
+    "rozete"
+   ]
+  },
+  "0355": {
+   "boja": "2f8a2c",
+   "boja2": "5a2f1b",
+   "obrada": "glatka",
+   "oblik": "cetvrtasta",
+   "ukrasi": []
+  },
+  "0356": {
+   "boja": "f0a9ae",
+   "boja2": "e889a0",
+   "obrada": "glatka",
+   "ukrasi": [
+    "perle",
+    "leptiri"
+   ]
+  },
+  "0357": {
+   "boja": "f5b9c4",
+   "boja2": "a5c6e8",
+   "obrada": "glatka",
+   "ukrasi": [
+    "lopte",
+    "rozete"
+   ]
+  },
+  "0358": {
+   "boja": "f6eef6",
+   "boja2": "c79be6",
+   "obrada": "akvarel",
+   "ukrasi": [
+    "leptiri",
+    "perle"
+   ]
+  },
+  "0359": {
+   "boja": "f6ecd2",
+   "boja2": "ee9fb4",
+   "obrada": "rusticna",
+   "ukrasi": [
+    "cvece",
+    "perle"
+   ]
+  },
+  "0360": {
+   "boja": "b3141f",
+   "boja2": "b3141f",
+   "obrada": "glatka",
+   "oblik": "srce",
+   "ukrasi": [
+    "rozete"
+   ]
+  },
+  "0365": {
+   "boja": "f6cdd3",
+   "boja2": "ef9db5",
+   "obrada": "cesljana",
+   "ukrasi": [
+    "meda",
+    "lopte"
+   ]
+  }
+ },
+ "presek": {
+  "vocna-juzno-voce": {
+   "kora": "ecc98a",
+   "filovi": [
+    "fbf6ec",
+    "f7d98a"
+   ],
+   "komadi": [
+    "f29a2e",
+    "f6cf3a",
+    "8fb23e"
+   ]
+  },
+  "vocna-sezonsko-voce": {
+   "kora": "ecc98a",
+   "filovi": [
+    "fbf6ec",
+    "f6c9cf"
+   ],
+   "komadi": [
+    "c8202f",
+    "3a3f78",
+    "d8455b"
+   ]
+  },
+  "vocni-sladoled": {
+   "kora": "ecc98a",
+   "filovi": [
+    "f5b9c4",
+    "fbe3b0"
+   ],
+   "komadi": [
+    "c8202f"
+   ]
+  },
+  "bela-milka": {
+   "kora": "b98a5a",
+   "filovi": [
+    "f3e2b8",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "reforma": {
+   "kora": "8a5a34",
+   "filovi": [
+    "4a2a1a"
+   ]
+  },
+  "gabon": {
+   "kora": "b98a5a",
+   "filovi": [
+    "6b3f25",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "grcka": {
+   "kora": "b98a5a",
+   "filovi": [
+    "4a2a1a",
+    "f0d9a4"
+   ],
+   "komadi": [
+    "d9ae6c"
+   ]
+  },
+  "patrijarsija": {
+   "kora": "b98a5a",
+   "filovi": [
+    "f3e2b8",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "kinder-bueno": {
+   "kora": "d9b079",
+   "filovi": [
+    "f0dcb8",
+    "b98a5a"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "divlja-ruza": {
+   "kora": "b98a5a",
+   "filovi": [
+    "f3e2b8",
+    "d8b98a",
+    "4a2a1a"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "zlatna-lesnik": {
+   "kora": "b98a5a",
+   "filovi": [
+    "6b3f25",
+    "cfa06a"
+   ],
+   "komadi": [
+    "f29a2e",
+    "8a5a34"
+   ]
+  },
+  "najlepse-zelje": {
+   "kora": "b98a5a",
+   "filovi": [
+    "6b3f25",
+    "a87850",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "baron": {
+   "kora": "4a2a1a",
+   "filovi": [
+    "6b3f25",
+    "a8233f"
+   ]
+  },
+  "bajadera": {
+   "kora": "c99b5e",
+   "filovi": [
+    "e2c68c",
+    "6b3f25"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "moskva": {
+   "kora": "b98a5a",
+   "filovi": [
+    "f3e2b8",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "a8233f",
+    "f6cf3a",
+    "8a5a34"
+   ]
+  },
+  "beze": {
+   "kora": "f0e2c8",
+   "filovi": [
+    "c7a17a",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "svarcvald": {
+   "kora": "4a2a1a",
+   "filovi": [
+    "a8233f",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8c1228"
+   ]
+  },
+  "super-top": {
+   "kora": "e6c288",
+   "filovi": [
+    "f3e2b8",
+    "fbf6ec"
+   ]
+  },
+  "dobos": {
+   "kora": "eac98c",
+   "filovi": [
+    "6b3f25"
+   ]
+  },
+  "bambino-coko-moko": {
+   "kora": "b98552",
+   "filovi": [
+    "d8bd92",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "pahuljica": {
+   "kora": "cf9148",
+   "filovi": [
+    "f3e2b8",
+    "6b3f25",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "e8892a"
+   ]
+  },
+  "cizkejk": {
+   "kora": "c08a48",
+   "filovi": [
+    "fbf3e0",
+    "fbf3e0",
+    "b81f35"
+   ]
+  },
+  "menaz": {
+   "kora": "6b3f25",
+   "filovi": [
+    "f8efdc",
+    "f8efdc"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "sladoled": {
+   "kora": "ecc98a",
+   "filovi": [
+    "fbf6ec",
+    "6b3f25",
+    "f5b9c4"
+   ]
+  },
+  "spanski-vetar": {
+   "kora": "f4ead6",
+   "filovi": [
+    "f3e2b8",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "zakova": {
+   "kora": "e8d6b6",
+   "filovi": [
+    "f3e2b8",
+    "6b3f25",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  },
+  "zarbo": {
+   "kora": "b98a5a",
+   "filovi": [
+    "b8702c",
+    "efd79c"
+   ]
+  },
+  "cokolina": {
+   "kora": "6b3f25",
+   "filovi": [
+    "4a2a1a",
+    "fbf6ec"
+   ],
+   "komadi": [
+    "8a5a34"
+   ]
+  }
+ }
+}
