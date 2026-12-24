@@ -68,7 +68,11 @@ body {
 .marquee-x { animation: marqueeX 45s linear infinite; }
 .fade-y { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent); }
 .fade-x { -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
-@media (prefers-reduced-motion: reduce) { .marquee-x, .marquee-y { animation: none !important; } }
+/* Vlasnik želi da se torte uvek kreću. Mnogi telefoni (štednja baterije, "smanji pokrete") traže manje animacija: tada idu upola sporije, ali ne staju. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee-x { animation-duration: 90s !important; }
+  .marquee-y { animation-duration: 180s !important; }
+}
 
 /* Zlatni sjaj kao na naslovnoj */
 .glow { position: relative; isolation: isolate; }

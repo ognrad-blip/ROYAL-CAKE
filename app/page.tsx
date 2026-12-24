@@ -87,7 +87,7 @@ export default function Home() {
       </section>
 
       {/* Kako poručujem */}
-      <section id="kako-porucujem" className="glow glow-r border-t border-gold-light/10 py-20">
+      <section id="kako-porucujem" className="glow glow-r scroll-mt-28 border-t border-gold-light/10 py-20">
         <div className="mx-auto max-w-5xl px-4">
           <SectionTitle nad="Jednostavno" naslov="Kako poručujem?" />
           <ol className="mt-10 grid gap-4 md:grid-cols-4">
@@ -169,7 +169,7 @@ export default function Home() {
       </section>
 
       {/* Česta pitanja */}
-      <section id="pitanja" className="glow glow-r border-t border-gold-light/10 py-20">
+      <section id="pitanja" className="glow glow-r scroll-mt-28 border-t border-gold-light/10 py-20">
         <div className="mx-auto max-w-3xl px-4">
           <SectionTitle nad="Imate pitanje?" naslov="Česta pitanja" />
           <div className="mt-8 divide-y divide-gold-light/10 rounded-2xl border border-gold-light/15 bg-ivory/60">
