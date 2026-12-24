@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { VrstaFilter, filtriraj } from "@/components/UkusiTorti";
 import cfg from "@/config/torte.json";
@@ -49,17 +49,24 @@ function danaDo(datum: string) {
   return Math.ceil((d.getTime() - Date.now()) / 86400000);
 }
 
+/** Današnji datum kao GGGG-MM-DD, po satu na uređaju. */
+function danas() {
+  const d = new Date();
+  return [d.getFullYear(), String(d.getMonth() + 1).padStart(2, "0"), String(d.getDate()).padStart(2, "0")].join("-");
+}
+
 export function Konfigurator() {
   const [korak, setKorak] = useState(0);
   const [poslato, setPoslato] = useState(false);
   const params = useSearchParams();
   const izLinka = ukusi.find((u) => u.id === params.get("ukus"))?.id;
+  const stilIzLinka = galerija.slike.find((g) => g.id === params.get("stil"))?.id;
   const [vrsta, setVrsta] = useState("sve");
   const [aktivniSprat, setAktivniSprat] = useState(0);
   const [z, setZ] = useState<Izbor>({
     osobe: cfg.osobe.podrazumevano,
     ukusi: izLinka ? [izLinka] : [],
-    stil: galerija.slike.find((g) => g.id === params.get("stil"))?.id,
+    stil: stilIzLinka,
     boje: [],
     detalji: [],
     natpis: "",
@@ -71,6 +78,28 @@ export function Konfigurator() {
     napomena: "",
   });
   const set = (p: Partial<Izbor>) => setZ((s) => ({ ...s, ...p }));
+
+  // Next čuva stanje stranice između poseta: novi link (?ukus= ili ?stil=) mora da se primeni i na već započetu tortu.
+  const link = params.toString();
+  const [primenjenLink, setPrimenjenLink] = useState(link);
+  if (link !== primenjenLink) {
+    setPrimenjenLink(link);
+    if (izLinka) set({ ukusi: [izLinka] });
+    if (stilIzLinka) set({ stil: stilIzLinka });
+  }
+  // Kupac je sam promenio izbor iz linka: skloni ga iz adrese, da isti link kasnije opet radi.
+  const ocistiLink = () => {
+    if (link) window.history.replaceState(null, "", "/napravi-tortu");
+  };
+  // Posle poslatog upita sledeća poseta počinje od prvog koraka, a ne od poruke "Hvala".
+  useEffect(() => {
+    if (!poslato) return;
+    return () => {
+      setPoslato(false);
+      setKorak(0);
+    };
+  }, [poslato]);
+
   const [fajl, setFajl] = useState<File | null>(null);
   const pokusaj = useRef(0);
 
@@ -133,6 +162,7 @@ export function Konfigurator() {
   const prilika = cfg.prilike.find((p) => p.id === z.prilika);
   const vencanje = z.prilika === "vencanje";
   const minDana = vencanje ? cfg.rokovi.vencanjeDana.vrednost : cfg.rokovi.standardDana.vrednost;
+  const prosao = !!z.datum && z.datum < danas();
   const prekratko = danaDo(z.datum) < minDana;
   const spratovi = cfg.spratovi.filter(
     (s) => (!("minOsoba" in s) || z.osobe >= (s.minOsoba ?? 0)) && (!("maxOsoba" in s) || z.osobe <= (s.maxOsoba ?? 999)),
@@ -144,7 +174,7 @@ export function Konfigurator() {
     sviIzabrani,
     !z.inspiracija || (!!z.nacin && z.inspiracijaStatus !== "salje"),
     true,
-    !!z.datum && !!z.preuzimanje,
+    !!z.datum && !prosao && !!z.preuzimanje,
     z.ime.trim().length > 1 && z.telefon.trim().length > 5,
   ][korak];
 
@@ -166,7 +196,7 @@ export function Konfigurator() {
       z.inspiracija && z.izmene.trim() ? `Šta promeniti: ${z.izmene.trim()}` : "",
       `Boje: ${z.boje.join(", ") || "-"}`,
       `Detalji: ${det.join(", ") || "-"}`,
-      z.natpis ? `Natpis: "${z.natpis}"` : "",
+      z.detalji.includes("natpis") && z.natpis.trim() ? `Natpis: "${z.natpis.trim()}"` : "",
       z.detalji.includes("topper") && z.topper.trim() ? `Toper: "${z.topper.trim()}"` : "",
       `Datum: ${z.datum}`,
       `Preuzimanje: ${cfg.preuzimanje.find((p) => p.id === z.preuzimanje)?.naziv.replace(/\s*\[.*\]/, "") ?? "-"}`,
@@ -320,6 +350,7 @@ export function Konfigurator() {
                     n[i] = u.id;
                     if (i === 0) for (let j = 1; j < brojSpratova; j++) if (!n[j]) n[j] = u.id;
                     set({ ukusi: n });
+                    ocistiLink();
                     if (brojSpratova > 1 && i < brojSpratova - 1) setAktivniSprat(i + 1);
                   }}
                 >
@@ -340,7 +371,7 @@ export function Konfigurator() {
               return (
                 <button
                   key={id}
-                  onClick={() => set({ stil: z.stil === id ? undefined : id })}
+                  onClick={() => { set({ stil: z.stil === id ? undefined : id }); ocistiLink(); }}
                   className={`relative aspect-[3/4] overflow-hidden rounded-2xl ring-offset-2 ring-offset-night ${z.stil === id ? "ring-2 ring-gold" : ""}`}
                 >
                   <Image src={s.src} alt={s.naslov} fill sizes="(max-width:640px) 45vw, 160px" className="object-cover" />
@@ -446,11 +477,13 @@ export function Konfigurator() {
         <Step naslov="Datum i preuzimanje">
           <input
             type="date"
+            min={danas()}
             value={z.datum}
             onChange={(e) => set({ datum: e.target.value })}
             className="w-full rounded-xl border border-line bg-ivory px-4 py-3"
           />
-          {z.datum && prekratko && (
+          {prosao && <Note warn>Izabrani datum je već prošao. Izaberite drugi datum.</Note>}
+          {z.datum && !prosao && prekratko && (
             <Note warn>
               Za {vencanje ? "svadbene torte" : "torte po meri"} potrebno je bar {minDana} dana. Pošaljite upit, a Dušanka će proveriti da li je moguće.
             </Note>

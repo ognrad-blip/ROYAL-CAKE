@@ -58,9 +58,10 @@ export function Hero() {
             <div key={c} className="relative h-full overflow-hidden">
               <div
                 className="marquee-y absolute inset-x-0 top-0 flex flex-col gap-4"
-                style={{ animationDuration: `${38 + c * 8}s`, animationDirection: c === 1 ? "reverse" : "normal" }}
+                style={{ animationDuration: `${2 * (38 + c * 8)}s`, animationDirection: c === 1 ? "reverse" : "normal" }}
               >
-                {[...kol, ...kol].map((s, i) => (
+                {/* Četiri kopije: na tabletu i visokim ekranima dve ne popune visinu kolone */}
+                {[...kol, ...kol, ...kol, ...kol].map((s, i) => (
                   <Kartica key={i} src={s.src} priority={i === 0} />
                 ))}
               </div>

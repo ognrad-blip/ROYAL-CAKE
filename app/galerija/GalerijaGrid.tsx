@@ -17,7 +17,10 @@ function spanFor(s: Slika, i: number) {
 
 export function GalerijaGrid() {
   const params = useSearchParams();
-  const [k, setK] = useState<string>(params.get("k") ?? "sve");
+  // Kategorija živi u adresi: Next čuva stanje stranice između poseta, pa bi useState zadržao staru.
+  const izAdrese = params.get("k");
+  const k = galerija.kategorije.some((c) => c.id === izAdrese) ? izAdrese! : "sve";
+  const setK = (id: string) => window.history.replaceState(null, "", id === "sve" ? "/galerija" : `/galerija?k=${id}`);
   const [open, setOpen] = useState<number | null>(null);
   const slike = galerija.slike.filter(
     (s) => k === "sve" || s.kategorija === k || (k === "rodjendan" && s.kategorija === "punoletstvo"),
@@ -43,6 +46,9 @@ export function GalerijaGrid() {
       document.body.style.overflow = "";
     };
   }, [open, go]);
+
+  // Kad se ode sa galerije, zatvori uvećanu sliku da ne dočeka posetioca pri povratku.
+  useEffect(() => () => setOpen(null), []);
 
   const touchX = useRef<number | null>(null);
   const aktivna = open !== null ? slike[open] : null;

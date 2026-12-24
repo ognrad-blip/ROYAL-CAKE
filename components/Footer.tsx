@@ -3,7 +3,7 @@ import { Crown } from "./Crown";
 
 export function Footer() {
   return (
-    <footer id="kontakt" className="glow border-t border-gold-light/15 bg-cocoa text-cream">
+    <footer id="kontakt" className="glow scroll-mt-28 border-t border-gold-light/15 bg-cocoa text-cream">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 md:grid-cols-3">
         <div>
           <Crown className="mb-3 h-6 w-10 text-gold-light" />
